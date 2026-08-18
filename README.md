@@ -97,6 +97,19 @@ stylepack prompt ./profiles/my-style \
 
 You can then inspect `prompt.md` and send it through your preferred client or harness.
 
+### Using the TUI
+
+Stylepack also comes with a rich terminal user interface (TUI) for compiling profiles and generating scenes visually:
+
+```bash
+stylepack tui
+```
+
+The TUI features:
+- **Tab 1 (Compile):** Visual control over chunk sampling, LLM analysis, and granular API generation knobs (`temp`, `top-p`, `reasoning_effort`, etc.).
+- **Tab 2 (Prompt Gen):** Dynamically parses your compiled `style-profile.json` to auto-populate the most dominant POV and provide a selectable list of the top 10 dominant narrative tones.
+- **Tab 3 (Scene Gen):** Safely pads the API token limits (e.g., `+12000` tokens) to accommodate hidden reasoning overhead, while using prompt engineering to hit your exact `Target Content Tokens` length.
+
 ## Configuration
 
 Generate baseline configuration with:
@@ -288,3 +301,11 @@ The implementation uses ordinary HTTP through `httpx`, which keeps vLLM-specific
 - Qualitative trait aggregation depends on the local model emitting reasonably normalized labels.
 - V1 stores vectors in JSONL rather than Qdrant. This keeps the first implementation auditable and portable; a future index backend can replace storage without changing the exemplar/profile contracts.
 - V1 does not send the rendered prompt to the generation model. This is intentional so exact input can be audited first.
+
+## Stylepack V2 (Upcoming Roadmap)
+
+V2 will introduce **Continual Scene Generation Mode**, transforming the TUI into a continuous narrative generation engine. Planned features include:
+- **Intelligent Beat-Based Context:** A secondary LLM pipeline that compresses prior generative prose into a structured Beat Hierarchy (Plot Advancements, Character Deltas, Unresolved Tension) to inject into the subsequent scene's constraints.
+- **Dual-Corpus RAG Architecture:** While the Primary Stylepack Corpus remains static, generated scenes will be progressively compiled into a persistent, evolving **Secondary Story-Specific Corpus**.
+- **Anti-Contagion Modulation:** A mathematically aggressive deduplication filter applied during Secondary Corpus digestion to block repetitive phrasing loops, ensuring the LLM does not train on its own hallucinatory echoes.
+- **Editable Continuity Track:** A dedicated UI workspace to manually curate the LLM-extracted Beat Hierarchy before the next scene locks in.
