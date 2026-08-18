@@ -1,0 +1,1 @@
+Alice and Mark have known each other for six years. Earlier that evening, Mark claimed he had not spoken to Daniel in several months. Alice has just seen a dated message proving they spoke yesterday. Mark does not know that Alice has seen it.

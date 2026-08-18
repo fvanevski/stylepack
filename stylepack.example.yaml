@@ -1,0 +1,64 @@
+chunking:
+  min_words: 180
+  target_words: 850
+  max_words: 1400
+  preserve_headings: true
+analysis:
+  enabled: true
+  base_url: http://127.0.0.1/v1
+  api_key: EMPTY
+  model: model
+  temperature: 0.2
+  max_tokens: 1400
+  timeout_seconds: 180.0
+  retries: 2
+  disable_thinking: true
+  fail_on_error: false
+  max_analysis_chars: 18000
+embeddings:
+  enabled: false
+  base_url: http://127.0.0.1/v1
+  api_key: EMPTY
+  model: model
+  dimensions: null
+  timeout_seconds: 120.0
+  batch_size: 16
+  fail_on_error: false
+tokenizer:
+  mode: estimate
+  base_url: http://127.0.0.1
+  api_key: EMPTY
+  model: model
+  timeout_seconds: 30.0
+retrieval:
+  semantic: 0.25
+  scene_type: 0.2
+  dialogue_density: 0.15
+  pacing: 0.15
+  pov: 0.1
+  tone: 0.1
+  diversity: 0.05
+packets:
+  default_depth: standard
+  compact:
+    style_contract_tokens: 800
+    exemplar_tokens: 2000
+    continuity_tokens: 1000
+    scene_tokens: 500
+    exemplar_count: 3
+  standard:
+    style_contract_tokens: 1500
+    exemplar_tokens: 6000
+    continuity_tokens: 2000
+    scene_tokens: 1000
+    exemplar_count: 5
+  deep:
+    style_contract_tokens: 2500
+    exemplar_tokens: 15000
+    continuity_tokens: 5000
+    scene_tokens: 1500
+    exemplar_count: 8
+include_extensions:
+  - .txt
+  - .md
+  - .markdown

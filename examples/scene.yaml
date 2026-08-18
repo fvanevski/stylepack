@@ -1,0 +1,25 @@
+title: The contradiction
+pov: close third person
+scene_types:
+  - confrontation
+  - dialogue
+tones:
+  - restrained
+  - threatening
+pacing: escalating
+dialogue_density: 0.60
+interiority: moderate
+setting: A quiet kitchen late at night
+characters:
+  - Alice
+  - Mark
+narrative_objective: Alice should expose a contradiction in Mark's story without resolving the underlying conflict.
+required_beats:
+  - Alice notices one factual inconsistency.
+  - Mark attempts to redirect the conversation.
+  - Alice reveals that she already checked the fact.
+  - End before Mark fully explains himself.
+constraints:
+  - Do not explicitly label either character's emotions.
+  - Keep physical action plausible and restrained.
+target_words: 2200
